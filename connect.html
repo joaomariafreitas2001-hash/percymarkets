@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Connect TikTok · Percy Markets</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <header>
+    <img src="percy.jpg" alt="" />
+    <a href="./">Percy Markets</a>
+    <nav><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+
+  <h1>Connect the @percymarkets TikTok account</h1>
+  <p class="muted">Owner only. Percy Markets asks for two permissions:</p>
+  <div class="card">
+    <p><b>user.info.basic</b>: your display name and avatar, to confirm which account is connected.</p>
+    <p><b>video.upload</b>: to send each finished Percy episode to your TikTok drafts (inbox). You review and post it yourself in the TikTok app. Nothing is posted publicly by the app.</p>
+    <a id="login" class="btn" href="#">Log in with TikTok</a>
+  </div>
+  <footer>After you approve, TikTok returns you to <code>callback.html</code> with a one-time code for the setup tool.</footer>
+</main>
+<script src="config.js"></script>
+<script>
+  const state = Math.random().toString(36).slice(2, 12);
+  const u = new URL("https://www.tiktok.com/v2/auth/authorize/");
+  u.searchParams.set("client_key", window.PERCY_TIKTOK.clientKey);
+  u.searchParams.set("scope", "user.info.basic,video.upload");
+  u.searchParams.set("response_type", "code");
+  u.searchParams.set("redirect_uri", window.PERCY_TIKTOK.redirectUri);
+  u.searchParams.set("state", state);
+  document.getElementById("login").href = u.toString();
+</script>
+</body>
+</html>
