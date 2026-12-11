@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Connected · Percy Markets</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <header>
+    <img src="percy.jpg" alt="" />
+    <a href="./">Percy Markets</a>
+  </header>
+  <h1 id="title">Connecting…</h1>
+  <div class="card">
+    <p id="msg" class="muted">Reading the response from TikTok.</p>
+    <p><span id="code" class="code"></span></p>
+    <button id="copy" class="btn" style="border:0;cursor:pointer;display:none">Copy code</button>
+  </div>
+  <footer>This page only shows the one-time code TikTok returns after you authorise the app. Nothing is stored here.</footer>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get("code"), err = p.get("error");
+  const t = document.getElementById("title"), m = document.getElementById("msg"), c = document.getElementById("code"), b = document.getElementById("copy");
+  if (code) {
+    t.textContent = "Percy Markets is connected";
+    m.textContent = "Copy this one-time code and give it to the setup script within 5 minutes. Do not share it with anyone else.";
+    c.textContent = code; b.style.display = "inline-block";
+    b.onclick = () => navigator.clipboard.writeText(code).then(() => (b.textContent = "Copied"));
+  } else if (err) {
+    t.textContent = "Not connected";
+    m.textContent = "TikTok returned: " + err + (p.get("error_description") ? " (" + p.get("error_description") + ")" : "");
+  } else {
+    t.textContent = "Nothing to show";
+    m.textContent = "Open this page from the TikTok authorisation flow.";
+  }
+</script>
+</body>
+</html>
